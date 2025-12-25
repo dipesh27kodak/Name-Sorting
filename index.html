@@ -1,0 +1,109 @@
+<html>
+<head>
+<title>Sort Name</title>
+<style>
+    /* Global styles */
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Calibri, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    /* Container */
+    .container {
+        background: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        text-align: center;
+        width: 500px;
+        max-width: 90%;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input[type="text"] {
+        width: 80%;
+        padding: 12px 15px;
+        font-size: 1.2rem;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+        border-color: #0078d7;
+        box-shadow: 0 0 6px rgba(0,120,215,0.3);
+    }
+
+    input[type="submit"] {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        background: #0078d7;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    input[type="submit"]:hover {
+        background: #005fa3;
+        transform: translateY(-2px);
+    }
+
+    h2 {
+        margin-top: 25px;
+        font-size: 1.8rem;
+        color: #444;
+        font-weight: 500;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sort My Name</h1>
+        <form onsubmit="check()">
+            <input type="text" id="str" placeholder="Enter Some String"/>
+            <br/><br/>
+            <input type="submit" value="Sort"/>
+        </form>
+        <h2 id="msg"></h2>
+    </div>
+
+    <script>
+        function check() {
+            event.preventDefault();
+            let str = document.getElementById("str");
+            let msg = document.getElementById("msg");
+
+            if (str.value === "" || str.value.trim() === "") {
+                alert("String should not be empty");
+                msg.innerHTML = "";
+                str.value = "";
+                str.focus();
+                return;
+            }
+
+            let name = str.value;
+            let sname = name.split("").sort().join("");
+            msg.innerHTML = sname;
+        }
+    </script>
+</body>
+</html>
